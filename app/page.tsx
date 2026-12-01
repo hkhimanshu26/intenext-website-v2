@@ -41,7 +41,7 @@ export default function HomePage() {
           </Link>
           <div className="hidden items-center gap-8 text-[13px] font-semibold text-[#55534f] lg:flex">
             <a href="/about" className="nav-link">About</a>
-            <a href="#services" className="nav-link">Solutions</a>
+            <a href="/solutions" className="nav-link">Solutions</a>
             <a href="#approach" className="nav-link">Our approach</a>
             <a href="#contact" className="nav-link">Contact</a>
           </div>
@@ -51,7 +51,7 @@ export default function HomePage() {
           <details className="relative lg:hidden">
             <summary className="grid h-10 w-10 cursor-pointer list-none place-items-center rounded-full border border-black/10 text-[#191919]" aria-label="Open navigation"><Menu size={19}/></summary>
             <div className="absolute right-0 top-14 flex w-56 flex-col gap-1 rounded-2xl border border-black/10 bg-white p-3 shadow-xl">
-              <a className="mobile-link" href="/about">About</a><a className="mobile-link" href="#services">Solutions</a><a className="mobile-link" href="#approach">Our approach</a><a className="mobile-link" href="#contact">Contact</a>
+              <a className="mobile-link" href="/about">About</a><a className="mobile-link" href="/solutions">Solutions</a><a className="mobile-link" href="#approach">Our approach</a><a className="mobile-link" href="#contact">Contact</a>
             </div>
           </details>
         </nav>
@@ -70,7 +70,7 @@ export default function HomePage() {
               We bring strategy, design and technology together to create useful digital experiences for businesses, institutions and communities.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
-              <a href="#services" className="group inline-flex items-center gap-4 rounded-full bg-[#f05a28] px-7 py-4 text-sm font-bold text-white shadow-lg shadow-orange-900/10 transition hover:-translate-y-1 hover:bg-[#d94b1e]">Explore our solutions <ArrowUpRight size={17} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"/></a>
+              <a href="/solutions" className="group inline-flex items-center gap-4 rounded-full bg-[#f05a28] px-7 py-4 text-sm font-bold text-white shadow-lg shadow-orange-900/10 transition hover:-translate-y-1 hover:bg-[#d94b1e]">Explore our solutions <ArrowUpRight size={17} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"/></a>
               <a href="/about" className="inline-flex items-center gap-2 rounded-full border border-[#dedbd4] px-7 py-4 text-sm font-bold text-[#252525] transition hover:border-[#191919]">Get to know us <ArrowDownRight size={16}/></a>
             </div>
             <div className="mt-16 flex flex-wrap gap-x-7 gap-y-3 border-t border-[#e8e4dc] pt-6 text-[11px] font-bold uppercase tracking-[.12em] text-[#77736c]">
@@ -140,7 +140,7 @@ export default function HomePage() {
       <footer className="bg-[#171716] py-12 text-white">
         <div className="container-shell grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div><p className="text-2xl font-black tracking-[-.07em]">intenext<span className="text-[#f05a28]">.</span></p><p className="mt-3 max-w-xs text-xs leading-6 text-white/45">Technology and digital solutions, thoughtfully put to work.</p></div>
-          <div><p className="text-[10px] font-extrabold uppercase tracking-[.18em] text-white/35">Explore</p><div className="mt-4 flex flex-col gap-3 text-sm text-white/65"><a className="footer-link" href="/about">About</a><a className="footer-link" href="#services">Solutions</a><a className="footer-link" href="#approach">Our approach</a></div></div>
+          <div><p className="text-[10px] font-extrabold uppercase tracking-[.18em] text-white/35">Explore</p><div className="mt-4 flex flex-col gap-3 text-sm text-white/65"><a className="footer-link" href="/about">About</a><a className="footer-link" href="/solutions">Solutions</a><a className="footer-link" href="#approach">Our approach</a></div></div>
           <div><p className="text-[10px] font-extrabold uppercase tracking-[.18em] text-white/35">Get in touch</p><div className="mt-4 flex flex-col gap-3 text-sm text-white/65"><a className="footer-link" href="mailto:info@intenext.in">info@intenext.in</a><a className="footer-link" href="tel:+917352000666">+91 73520 00666</a><a className="footer-link" href="https://intenext.in/" target="_blank" rel="noreferrer">Current website ↗</a></div></div>
         </div>
         <div className="container-shell mt-12 flex flex-col justify-between gap-3 border-t border-white/10 pt-6 text-[11px] text-white/35 sm:flex-row"><span>© {new Date().getFullYear()} Intenext. Website redesign concept.</span><a href="#home" className="transition hover:text-white">Back to top ↑</a></div>
