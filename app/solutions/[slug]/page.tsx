@@ -81,15 +81,18 @@ export function generateStaticParams() {
   return Object.keys(serviceDetails).map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }) {
+type ServiceSlug = keyof typeof serviceDetails;
+type ServicePageProps = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: ServicePageProps) {
   const { slug } = await params;
-  const service = serviceDetails[slug];
+  const service = serviceDetails[slug as ServiceSlug];
   return { title: service ? service.title : "Solution", description: service?.intro };
 }
 
-export default async function ServiceDetailPage({ params }) {
+export default async function ServiceDetailPage({ params }: ServicePageProps) {
   const { slug } = await params;
-  const service = serviceDetails[slug];
+  const service = serviceDetails[slug as ServiceSlug];
   if (!service) notFound();
 
   return (
