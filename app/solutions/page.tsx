@@ -138,7 +138,7 @@ export default function SolutionsPage() {
               <ul className="mt-5 space-y-2 border-t border-[#efede8] pt-5">
                 {capabilities.map((item) => <li key={item} className="flex items-start gap-2 text-xs font-semibold text-[#55534f]"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#f05a28]"/>{item}</li>)}
               </ul>
-              <Link href="/#contact" className="mt-auto inline-flex items-center gap-2 pt-7 text-xs font-extrabold text-[#292825] transition group-hover:text-[#e65324]">Discuss this service <ArrowUpRight size={14}/></Link>
+              <Link href="/solutions/website-design-development" className="mt-auto inline-flex items-center gap-2 pt-7 text-xs font-extrabold text-[#292825] transition group-hover:text-[#e65324]">Explore service <ArrowUpRight size={14}/></Link>
             </article>
           ))}
         </div>
