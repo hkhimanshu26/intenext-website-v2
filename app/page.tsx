@@ -1,210 +1,149 @@
 import Link from "next/link";
 import {
-  ArrowDownRight,
-  ArrowRight,
-  ArrowUpRight,
-  Code2,
-  Cpu,
-  Globe2,
-  Layers3,
-  Megaphone,
-  Smartphone,
-  Workflow,
+  ArrowDownRight, ArrowRight, ArrowUpRight, Building2, Check,
+  Code2, Cpu, Globe2, Layers3, Megaphone, Menu, MonitorSmartphone,
+  Network, ShieldCheck, Smartphone, Workflow, Zap
 } from "lucide-react";
 
 const services = [
-  {
-    icon: Code2,
-    title: "Web Design & Development",
-    description: "Responsive digital experiences designed around your users and business goals.",
-  },
-  {
-    icon: Cpu,
-    title: "Software Solutions",
-    description: "Purpose-built software that helps teams organise work and operate more efficiently.",
-  },
-  {
-    icon: Megaphone,
-    title: "Digital Marketing",
-    description: "Digital strategy, search visibility and campaigns that help brands reach their audience.",
-  },
-  {
-    icon: Workflow,
-    title: "E-Governance",
-    description: "Digital workflows and public-service solutions for institutions and organisations.",
-  },
-  {
-    icon: Smartphone,
-    title: "Mobile Applications",
-    description: "Useful mobile experiences that connect services with people wherever they are.",
-  },
-  {
-    icon: Layers3,
-    title: "UI/UX & Automation",
-    description: "Clear interfaces and streamlined processes that reduce friction in everyday work.",
-  },
+  { icon: Code2, number: "01", title: "Web design & development", text: "Responsive websites and digital experiences shaped around your audience and goals.", tag: "Digital presence" },
+  { icon: Cpu, number: "02", title: "Software solutions", text: "Purpose-built applications that bring information, people and everyday operations together.", tag: "Business systems" },
+  { icon: Megaphone, number: "03", title: "Digital marketing", text: "Search, content and digital campaigns that help your organisation reach the right people.", tag: "Digital growth" },
+  { icon: Building2, number: "04", title: "E-governance", text: "Digital workflows and service platforms for institutions and public-facing organisations.", tag: "Public services" },
+  { icon: Smartphone, number: "05", title: "Mobile applications", text: "Useful mobile experiences that make services and information easier to access.", tag: "Connected access" },
+  { icon: Layers3, number: "06", title: "UI/UX & automation", text: "Thoughtful interfaces and streamlined processes that make complex work feel simpler.", tag: "Better experiences" },
 ];
 
-const capabilities = [
-  ["01", "Understand", "We learn about your organisation, audience and the problem to solve."],
-  ["02", "Plan", "We shape the right approach, scope and delivery milestones together."],
-  ["03", "Build", "We design, develop and review the solution with care."],
-  ["04", "Improve", "We help you refine the experience as needs evolve."],
+const steps = [
+  ["01", "Discover", "We listen, ask the right questions and understand the people and process behind the brief."],
+  ["02", "Define", "We agree on priorities, shape the experience and map a practical delivery plan."],
+  ["03", "Deliver", "We design, build and review the solution with clear communication along the way."],
+  ["04", "Evolve", "We help improve the product as your organisation, users and needs change."],
 ];
+
+const focusAreas = ["Business websites", "Custom software", "Digital campaigns", "E-governance", "Mobile applications", "Workflow automation"];
 
 export default function HomePage() {
   return (
-    <main className="overflow-hidden">
-      <div className="border-b border-slate-100 bg-slate-950 text-white">
-        <div className="container-shell flex min-h-9 items-center justify-between gap-4 text-xs text-slate-300">
-          <span>Technology for a more connected future</span>
-          <a className="hidden transition hover:text-white sm:inline" href="mailto:info@intenext.in">info@intenext.in</a>
+    <main id="home" className="overflow-hidden">
+      <div className="bg-[#171717] text-white">
+        <div className="container-shell flex min-h-9 items-center justify-between gap-4 text-[11px] font-medium tracking-wide text-white/70">
+          <span>Technology, thoughtfully put to work.</span>
+          <a href="mailto:info@intenext.in" className="hidden transition hover:text-white sm:block">info@intenext.in <span aria-hidden="true">↗</span></a>
         </div>
       </div>
 
-      <header className="sticky top-0 z-30 border-b border-slate-100/80 bg-white/90 backdrop-blur-xl">
-        <nav className="container-shell flex h-[78px] items-center justify-between">
-          <Link href="/" className="flex items-center gap-2" aria-label="Intenext home">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand text-lg font-black text-white">i</span>
-            <span className="text-[1.35rem] font-black tracking-tight text-ink">intenext<span className="text-brand">.</span></span>
+      <header className="sticky top-0 z-40 border-b border-black/[.06] bg-[#fffefa]/90 backdrop-blur-xl">
+        <nav className="container-shell flex h-[76px] items-center justify-between" aria-label="Main navigation">
+          <Link href="/" className="flex items-center gap-2.5" aria-label="Intenext home">
+            <span className="grid h-10 w-10 place-items-center rounded-[13px] bg-[#f05a28] text-xl font-black text-white">i</span>
+            <span className="text-[1.4rem] font-black tracking-[-.07em] text-[#191919]">intenext<span className="text-[#f05a28]">.</span></span>
           </Link>
-          <div className="hidden items-center gap-8 text-sm font-semibold text-slate-600 lg:flex">
-            <a href="#home" className="transition hover:text-brand">Home</a>
-            <a href="#about" className="transition hover:text-brand">About</a>
-            <a href="#services" className="transition hover:text-brand">Solutions</a>
-            <a href="#approach" className="transition hover:text-brand">Our Approach</a>
+          <div className="hidden items-center gap-8 text-[13px] font-semibold text-[#55534f] lg:flex">
+            <a href="#about" className="nav-link">About</a>
+            <a href="#services" className="nav-link">Solutions</a>
+            <a href="#approach" className="nav-link">Our approach</a>
+            <a href="#contact" className="nav-link">Contact</a>
           </div>
-          <a href="#contact" className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-bold text-white transition hover:bg-brand">
-            Let&apos;s talk <ArrowUpRight size={16} />
+          <a href="#contact" className="hidden items-center gap-2 rounded-full bg-[#191919] px-5 py-3 text-xs font-bold text-white transition hover:bg-[#f05a28] sm:inline-flex">
+            Start a project <ArrowUpRight size={15}/>
           </a>
+          <details className="relative lg:hidden">
+            <summary className="grid h-10 w-10 cursor-pointer list-none place-items-center rounded-full border border-black/10 text-[#191919]" aria-label="Open navigation"><Menu size={19}/></summary>
+            <div className="absolute right-0 top-14 flex w-56 flex-col gap-1 rounded-2xl border border-black/10 bg-white p-3 shadow-xl">
+              <a className="mobile-link" href="#about">About</a><a className="mobile-link" href="#services">Solutions</a><a className="mobile-link" href="#approach">Our approach</a><a className="mobile-link" href="#contact">Contact</a>
+            </div>
+          </details>
         </nav>
       </header>
 
-      <section id="home" className="relative isolate">
-        <div className="absolute -right-32 -top-20 -z-10 h-[520px] w-[520px] rounded-full bg-orange-100/70 blur-3xl" />
-        <div className="container-shell grid min-h-[650px] items-center gap-14 py-20 lg:grid-cols-[1.08fr_.92fr] lg:py-24">
-          <div>
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-4 py-2 text-xs font-bold uppercase tracking-[.13em] text-brand-dark">
-              <span className="h-2 w-2 rounded-full bg-brand" /> Ideas into digital impact
+      <section className="hero-grid relative isolate bg-[#fffefa]">
+        <div className="container-shell grid min-h-[690px] items-center gap-12 py-20 lg:grid-cols-[1.05fr_.95fr] lg:py-24">
+          <div className="relative z-10">
+            <div className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-[#f4c5b4] bg-[#fff4ef] px-4 py-2 text-[10px] font-extrabold uppercase tracking-[.18em] text-[#bd4824]">
+              <span className="h-2 w-2 rounded-full bg-[#f05a28]"/> Ideas into digital impact
             </div>
-            <h1 className="max-w-3xl text-5xl font-black leading-[1.06] tracking-[-.055em] text-ink sm:text-6xl lg:text-[4.45rem]">
-              Build what&apos;s next. <span className="text-brand">Make it matter.</span>
+            <h1 className="max-w-[720px] text-[3.25rem] font-black leading-[.99] tracking-[-.075em] text-[#191919] sm:text-6xl lg:text-[5.35rem]">
+              Make your next move <span className="font-serif font-medium italic tracking-[-.065em] text-[#f05a28]">digital.</span>
             </h1>
-            <p className="mt-7 max-w-xl text-lg leading-8 text-muted">
-              We bring technology, thoughtful design and practical digital solutions together to help businesses and institutions move forward.
+            <p className="mt-8 max-w-[530px] text-[16px] leading-[1.9] text-[#696761] sm:text-lg">
+              We bring strategy, design and technology together to create useful digital experiences for businesses, institutions and communities.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
-              <a href="#services" className="inline-flex items-center gap-3 rounded-full bg-brand px-7 py-4 text-sm font-extrabold text-white shadow-lg shadow-orange-500/20 transition hover:-translate-y-0.5 hover:bg-brand-dark">
-                Explore solutions <ArrowRight size={17} />
-              </a>
-              <a href="#about" className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-7 py-4 text-sm font-extrabold text-ink transition hover:border-ink">
-                Discover Intenext <ArrowUpRight size={16} />
-              </a>
+              <a href="#services" className="group inline-flex items-center gap-4 rounded-full bg-[#f05a28] px-7 py-4 text-sm font-bold text-white shadow-lg shadow-orange-900/10 transition hover:-translate-y-1 hover:bg-[#d94b1e]">Explore our solutions <ArrowUpRight size={17} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"/></a>
+              <a href="#about" className="inline-flex items-center gap-2 rounded-full border border-[#dedbd4] px-7 py-4 text-sm font-bold text-[#252525] transition hover:border-[#191919]">Get to know us <ArrowDownRight size={16}/></a>
             </div>
-            <div className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-slate-200 pt-7 text-sm text-slate-500">
-              <span className="font-semibold text-ink">People-first thinking</span>
-              <span className="hidden h-1 w-1 rounded-full bg-brand sm:block" />
-              <span className="font-semibold text-ink">Purposeful technology</span>
-              <span className="hidden h-1 w-1 rounded-full bg-brand sm:block" />
-              <span className="font-semibold text-ink">Long-term partnership</span>
+            <div className="mt-16 flex flex-wrap gap-x-7 gap-y-3 border-t border-[#e8e4dc] pt-6 text-[11px] font-bold uppercase tracking-[.12em] text-[#77736c]">
+              <span>People-first thinking</span><span className="text-[#f05a28]">/</span><span>Purposeful technology</span><span className="text-[#f05a28]">/</span><span>Practical outcomes</span>
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[510px]">
-            <div className="absolute -left-7 top-14 h-28 w-28 rounded-[2rem] border border-orange-200 bg-orange-50" />
-            <div className="absolute -bottom-7 right-2 h-36 w-36 rounded-full border-[22px] border-slate-100" />
-            <div className="relative rounded-[2rem] bg-slate-950 p-5 shadow-2xl shadow-slate-900/20 sm:p-7">
+          <div className="relative mx-auto w-full max-w-[540px]">
+            <div className="absolute -right-8 -top-10 h-40 w-40 rounded-full bg-[#f9dfd3] blur-2xl"/>
+            <div className="absolute -bottom-8 -left-8 h-44 w-44 rounded-full border border-[#e9c9bb]"/>
+            <div className="relative overflow-hidden rounded-[2rem] bg-[#20201f] p-5 text-white shadow-[0_30px_90px_-35px_rgba(31,25,20,.45)] sm:p-7">
               <div className="flex items-center justify-between border-b border-white/10 pb-5">
-                <div className="flex gap-2"><span className="h-2.5 w-2.5 rounded-full bg-red-400"/><span className="h-2.5 w-2.5 rounded-full bg-amber-300"/><span className="h-2.5 w-2.5 rounded-full bg-emerald-400"/></div>
-                <span className="text-[10px] font-bold uppercase tracking-[.2em] text-slate-500">Digital ecosystem</span>
+                <div className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-[#f05a28]"/><span className="text-[10px] font-bold uppercase tracking-[.2em] text-white/55">The connected picture</span></div>
+                <span className="text-[10px] text-white/35">INTENEXT / 01</span>
               </div>
-              <div className="grid grid-cols-2 gap-3 py-7">
-                <div className="col-span-2 rounded-2xl bg-gradient-to-br from-orange-500 to-orange-700 p-6 text-white">
-                  <Globe2 size={27} />
-                  <p className="mt-8 text-2xl font-extrabold tracking-tight">Ideas, connected.</p>
-                  <p className="mt-1 text-sm text-orange-100">One partner. Multiple possibilities.</p>
-                </div>
-                <div className="rounded-2xl border border-white/10 bg-white/[.06] p-5 text-white">
-                  <Code2 size={23} className="text-orange-400"/>
-                  <p className="mt-5 font-bold">Digital products</p>
-                  <p className="mt-1 text-xs text-slate-400">Designed to work</p>
-                </div>
-                <div className="rounded-2xl border border-white/10 bg-white/[.06] p-5 text-white">
-                  <Workflow size={23} className="text-orange-400"/>
-                  <p className="mt-5 font-bold">Connected systems</p>
-                  <p className="mt-1 text-xs text-slate-400">Built for progress</p>
+              <div className="relative my-6 min-h-[300px] overflow-hidden rounded-[1.4rem] bg-[#292927] p-5 sm:p-7">
+                <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-white/10"/>
+                <div className="absolute -right-4 -top-8 h-40 w-40 rounded-full border border-white/10"/>
+                <div className="relative z-10 flex h-full min-h-[260px] flex-col justify-between">
+                  <div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#f5a184]">One partner. Multiple possibilities.</p><h2 className="mt-5 max-w-xs text-4xl font-black leading-[1.04] tracking-[-.06em] sm:text-[2.8rem]">Technology that connects the dots.</h2></div>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    {[["Web & software", Code2],["Digital growth", Megaphone],["Public services", Building2],["Connected systems", Network]].map(([label, Icon]) => <div key={label as string} className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[.055] px-3 py-3"><Icon size={16} className="shrink-0 text-[#f28a63]"/><span className="text-[11px] font-semibold text-white/80">{label as string}</span></div>)}
+                  </div>
                 </div>
               </div>
-              <div className="flex items-center justify-between border-t border-white/10 pt-4 text-xs text-slate-500">
-                <span>Strategy · Design · Technology</span><ArrowUpRight size={15}/>
-              </div>
+              <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-[.16em] text-white/40"><span>Strategy · Design · Technology</span><ArrowUpRight size={15}/></div>
             </div>
+            <div className="absolute -bottom-7 right-5 hidden rounded-2xl border border-[#e9e2d9] bg-white px-5 py-4 shadow-xl sm:block"><p className="text-[10px] font-bold uppercase tracking-[.15em] text-[#969087]">Our focus</p><p className="mt-1 text-sm font-extrabold text-[#222]">Useful by design.</p></div>
           </div>
         </div>
       </section>
 
-      <section id="about" className="bg-surface py-24">
-        <div className="container-shell grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
-          <div>
-            <p className="section-kicker">A little about us</p>
-            <h2 className="mt-5 text-4xl font-black leading-tight tracking-[-.04em] text-ink sm:text-5xl">Technology should move people forward.</h2>
-          </div>
-          <div className="max-w-2xl lg:pb-1">
-            <p className="text-lg leading-8 text-slate-600">Intenext works across digital experiences, software and technology-led services. Our focus is to understand real needs and shape solutions that are useful, accessible and built with purpose.</p>
-            <a href="https://intenext.in/" target="_blank" rel="noreferrer" className="mt-7 inline-flex items-center gap-2 text-sm font-extrabold text-brand hover:text-brand-dark">Visit the current website <ArrowUpRight size={16}/></a>
+      <section id="about" className="bg-[#f5f2ec] py-24 sm:py-28">
+        <div className="container-shell grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-start">
+          <div><p className="section-kicker">01 / A little about us</p><h2 className="mt-6 max-w-xl text-4xl font-black leading-[1.08] tracking-[-.06em] text-[#1b1b1a] sm:text-5xl">Technology should make progress feel possible.</h2></div>
+          <div className="pt-2 lg:pt-10"><p className="max-w-2xl text-lg leading-[1.9] text-[#66635d]">Intenext works across digital experiences, software and technology-led services. We start by understanding real needs, then bring the right people and tools together to shape solutions that are useful, accessible and built with purpose.</p>
+            <div className="mt-9 grid grid-cols-2 gap-4 border-t border-[#ded9cf] pt-6 sm:grid-cols-3">{focusAreas.map((item) => <div key={item} className="flex items-center gap-2 text-xs font-bold text-[#45433e]"><Check size={14} className="text-[#f05a28]"/>{item}</div>)}</div>
+            <a href="https://intenext.in/" target="_blank" rel="noreferrer" className="mt-9 inline-flex items-center gap-2 text-sm font-extrabold text-[#d94b1e] hover:gap-3">Explore the existing Intenext website <ArrowUpRight size={16}/></a>
           </div>
         </div>
       </section>
 
-      <section id="services" className="container-shell py-24">
-        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <div><p className="section-kicker">What we do</p><h2 className="mt-4 max-w-2xl text-4xl font-black tracking-[-.04em] text-ink sm:text-5xl">Solutions for the way you work.</h2></div>
-          <p className="max-w-sm leading-7 text-muted">A connected set of capabilities to help turn challenges into practical digital experiences.</p>
-        </div>
-        <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((service, index) => {
-            const Icon = service.icon;
-            return <article key={service.title} className="group rounded-3xl border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-soft">
-              <div className="flex items-start justify-between"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-orange-50 text-brand"><Icon size={23}/></span><span className="text-xs font-bold text-slate-300">0{index + 1}</span></div>
-              <h3 className="mt-8 text-xl font-extrabold tracking-tight text-ink">{service.title}</h3>
-              <p className="mt-3 min-h-[72px] text-sm leading-6 text-muted">{service.description}</p>
-              <a href="#contact" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-ink transition group-hover:text-brand">Discuss this solution <ArrowUpRight size={15}/></a>
-            </article>;
-          })}
+      <section id="services" className="container-shell py-24 sm:py-28">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><p className="section-kicker">02 / What we do</p><h2 className="mt-5 max-w-2xl text-4xl font-black leading-[1.06] tracking-[-.06em] text-[#1b1b1a] sm:text-5xl">A broad toolkit. A clear purpose.</h2></div><p className="max-w-sm text-sm leading-7 text-[#77736c]">From a first digital presence to connected platforms, we help turn complex requirements into practical solutions.</p></div>
+        <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{services.map(({icon: Icon, number, title, text, tag}) => <article key={number} className="service-card group flex min-h-[280px] flex-col rounded-[1.6rem] border border-[#eae7e0] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-[#f0b59e] hover:shadow-[0_22px_55px_-35px_rgba(36,25,18,.28)]"><div className="flex items-center justify-between"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#fff1eb] text-[#e65324] transition group-hover:bg-[#f05a28] group-hover:text-white"><Icon size={22}/></span><span className="text-xs font-bold tracking-widest text-[#c5c0b7]">{number}</span></div><p className="mt-7 text-[10px] font-extrabold uppercase tracking-[.17em] text-[#d45a34]">{tag}</p><h3 className="mt-2 text-xl font-extrabold tracking-[-.035em] text-[#20201f]">{title}</h3><p className="mt-3 text-sm leading-6 text-[#77736c]">{text}</p><a href="#contact" className="mt-auto inline-flex items-center gap-2 pt-6 text-xs font-extrabold text-[#292825] transition group-hover:text-[#e65324]">Talk to us <ArrowUpRight size={14}/></a></article>)}</div>
+      </section>
+
+      <section className="bg-[#20201f] py-20 text-white sm:py-24">
+        <div className="container-shell grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-center">
+          <div><p className="section-kicker !text-[#f28a63]">Built around your needs</p><h2 className="mt-5 text-4xl font-black leading-[1.08] tracking-[-.06em] sm:text-5xl">Different challenges. One thoughtful approach.</h2><p className="mt-6 max-w-md text-sm leading-7 text-white/55">The right solution begins with the right questions. We keep collaboration and clarity at the centre of the process.</p></div>
+          <div className="grid gap-3 sm:grid-cols-2">{[["Listen first","Understand the people, goals and context."],["Keep it clear","Make priorities and next steps visible."],["Build with care","Focus on usability, quality and reliability."],["Learn and improve","Make room for feedback and iteration."]].map(([title, body], i) => <div key={title} className="rounded-2xl border border-white/10 bg-white/[.04] p-5"><span className="text-xs font-bold text-[#f28a63]">0{i+1}</span><h3 className="mt-5 text-lg font-extrabold">{title}</h3><p className="mt-2 text-xs leading-6 text-white/50">{body}</p></div>)}</div>
         </div>
       </section>
 
-      <section id="approach" className="bg-slate-950 py-24 text-white">
-        <div className="container-shell">
-          <p className="section-kicker">How we work</p>
-          <div className="mt-4 flex flex-col justify-between gap-5 md:flex-row md:items-end"><h2 className="max-w-xl text-4xl font-black tracking-[-.04em] sm:text-5xl">Good work starts with understanding.</h2><p className="max-w-sm leading-7 text-slate-400">A clear, collaborative approach keeps the work focused from the first conversation to continuous improvement.</p></div>
-          <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {capabilities.map(([number, title, description]) => <div key={number} className="border-t border-white/15 pt-6"><span className="text-sm font-bold text-orange-400">{number}</span><h3 className="mt-7 text-2xl font-extrabold">{title}</h3><p className="mt-3 text-sm leading-6 text-slate-400">{description}</p></div>)}
-          </div>
+      <section id="approach" className="container-shell py-24 sm:py-28">
+        <div className="max-w-2xl"><p className="section-kicker">03 / How we work</p><h2 className="mt-5 text-4xl font-black leading-[1.06] tracking-[-.06em] text-[#1b1b1a] sm:text-5xl">From first conversation to forward momentum.</h2></div>
+        <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">{steps.map(([number, title, description]) => <div key={number} className="border-t border-[#dedbd4] pt-6"><span className="text-sm font-extrabold text-[#f05a28]">{number}</span><h3 className="mt-7 text-2xl font-black tracking-[-.04em] text-[#20201f]">{title}</h3><p className="mt-3 text-sm leading-7 text-[#77736c]">{description}</p></div>)}</div>
+      </section>
+
+      <section id="contact" className="container-shell pb-24 sm:pb-28">
+        <div className="relative overflow-hidden rounded-[2rem] bg-[#fff0e9] px-7 py-14 sm:px-14 sm:py-16">
+          <div className="absolute -right-16 -top-28 h-80 w-80 rounded-full border-[48px] border-[#f9dfd3]"/>
+          <div className="relative z-10 max-w-2xl"><p className="section-kicker">04 / Start a conversation</p><h2 className="mt-5 text-4xl font-black leading-[1.04] tracking-[-.06em] text-[#1b1b1a] sm:text-6xl">Have a challenge worth solving?</h2><p className="mt-6 max-w-lg text-sm leading-7 text-[#6d625c]">Tell us what you are looking to build, improve or bring online. Let&apos;s explore the next step together.</p><div className="mt-9 flex flex-wrap gap-3"><a href="mailto:info@intenext.in" className="inline-flex items-center gap-2 rounded-full bg-[#f05a28] px-6 py-4 text-sm font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-[#d94b1e]">Email Intenext <ArrowUpRight size={16}/></a><a href="tel:+917352000666" className="inline-flex items-center gap-2 rounded-full border border-[#e7c6b8] bg-white/70 px-6 py-4 text-sm font-extrabold text-[#292522] transition hover:border-[#f05a28]">Call +91 73520 00666 <ArrowDownRight size={16}/></a></div></div>
         </div>
       </section>
 
-      <section id="contact" className="container-shell py-24">
-        <div className="relative overflow-hidden rounded-[2rem] bg-orange-50 px-7 py-12 sm:px-12 sm:py-16">
-          <div className="absolute -right-12 -top-24 h-72 w-72 rounded-full border-[45px] border-orange-100"/>
-          <div className="relative max-w-2xl">
-            <p className="section-kicker">Start a conversation</p>
-            <h2 className="mt-4 text-4xl font-black tracking-[-.04em] text-ink sm:text-5xl">Have an idea in mind?</h2>
-            <p className="mt-5 max-w-xl leading-7 text-slate-600">Tell us what you are looking to build or improve. Let&apos;s explore how technology can help.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href="mailto:info@intenext.in" className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-brand-dark">Email Intenext <ArrowUpRight size={16}/></a>
-              <a href="tel:+917352000666" className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white px-6 py-3.5 text-sm font-extrabold text-ink transition hover:border-brand">Call +91 73520 00666 <ArrowDownRight size={16}/></a>
-            </div>
-          </div>
+      <footer className="bg-[#171716] py-12 text-white">
+        <div className="container-shell grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
+          <div><p className="text-2xl font-black tracking-[-.07em]">intenext<span className="text-[#f05a28]">.</span></p><p className="mt-3 max-w-xs text-xs leading-6 text-white/45">Technology and digital solutions, thoughtfully put to work.</p></div>
+          <div><p className="text-[10px] font-extrabold uppercase tracking-[.18em] text-white/35">Explore</p><div className="mt-4 flex flex-col gap-3 text-sm text-white/65"><a className="footer-link" href="#about">About</a><a className="footer-link" href="#services">Solutions</a><a className="footer-link" href="#approach">Our approach</a></div></div>
+          <div><p className="text-[10px] font-extrabold uppercase tracking-[.18em] text-white/35">Get in touch</p><div className="mt-4 flex flex-col gap-3 text-sm text-white/65"><a className="footer-link" href="mailto:info@intenext.in">info@intenext.in</a><a className="footer-link" href="tel:+917352000666">+91 73520 00666</a><a className="footer-link" href="https://intenext.in/" target="_blank" rel="noreferrer">Current website ↗</a></div></div>
         </div>
-      </section>
-
-      <footer className="bg-slate-950 py-10 text-white">
-        <div className="container-shell flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
-          <div><p className="text-xl font-black tracking-tight">intenext<span className="text-brand">.</span></p><p className="mt-1 text-xs text-slate-500">Technology & digital solutions</p></div>
-          <p className="text-xs text-slate-500">© {new Date().getFullYear()} Intenext. Website redesign concept.</p>
-          <a href="#home" className="text-sm font-bold text-slate-300 transition hover:text-white">Back to top ↑</a>
-        </div>
+        <div className="container-shell mt-12 flex flex-col justify-between gap-3 border-t border-white/10 pt-6 text-[11px] text-white/35 sm:flex-row"><span>© {new Date().getFullYear()} Intenext. Website redesign concept.</span><a href="#home" className="transition hover:text-white">Back to top ↑</a></div>
       </footer>
     </main>
   );
